@@ -1,0 +1,66 @@
+# Server chain proxy configuration template
+version: 1
+
+# Optional metadata
+metadata:
+  name: "<配置名称>"
+  owner: "<负责人>"
+  created_at: "<YYYY-MM-DD>"
+
+# Global defaults applied to each hop unless overridden
+defaults:
+  protocol: "<http|https|socks5>"
+  connect_timeout_ms: <3000>
+  read_timeout_ms: <10000>
+  max_retries: <2>
+
+# Chain definition: requests go through each hop in order
+chain:
+  - name: "<第1跳名称>"
+    protocol: "<http|https|socks5>"
+    host: "<主机或IP>"
+    port: <端口>
+    auth:
+      type: "<none|basic|bearer>"
+      username: "<用户名>"
+      password: "<密码>"
+      token: "<令牌>"
+    tls:
+      enabled: <true|false>
+      server_name: "<SNI>"
+      ca_file: "<CA证书路径>"
+    healthcheck:
+      url: "<探活URL>"
+      interval_s: <30>
+      timeout_s: <5>
+
+  - name: "<第2跳名称>"
+    protocol: "<http|https|socks5>"
+    host: "<主机或IP>"
+    port: <端口>
+    auth:
+      type: "<none|basic|bearer>"
+      username: "<用户名>"
+      password: "<密码>"
+      token: "<令牌>"
+    tls:
+      enabled: <true|false>
+      server_name: "<SNI>"
+      ca_file: "<CA证书路径>"
+    healthcheck:
+      url: "<探活URL>"
+      interval_s: <30>
+      timeout_s: <5>
+
+# Optional routing rules to choose different chains per destination
+routing:
+  - name: "<规则名称>"
+    match:
+      host_suffix: "<example.com>"
+      port: <443>
+    use_chain: "<链名称或默认>"
+
+# Logging configuration
+logging:
+  level: "<debug|info|warn|error>"
+  file: "<日志路径>"
